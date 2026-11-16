@@ -11,6 +11,7 @@ public class RandomEventSystem : MonoBehaviour
     [SerializeField] private HiringSystem _hiring;
     [SerializeField] private UnitFactory _factory;
     [SerializeField] private RandomEventConfig[] _events;
+	[SerializeField] private ModifierSystem _modifiers;
 
     public event Action<RandomEventConfig> OnEventTriggered;
 
@@ -54,6 +55,12 @@ public class RandomEventSystem : MonoBehaviour
 	
 	private void Execute(RandomEventConfig evt)
 	{
+		if (evt.DurationSeconds > 0f)
+		{
+			_modifiers.AddModifier(evt.ModifierType, evt.Multiplier, evt.DurationSeconds, evt.DisplayName);
+			OnEventTriggered?.Invoke(evt);
+		}
+
 		switch (evt.Type)
 		{
 			case EventType.Harvest:

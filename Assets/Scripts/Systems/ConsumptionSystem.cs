@@ -3,9 +3,10 @@ using UnityEngine;
 
 public class ConsumptionSystem : MonoBehaviour
 {
-    public GameConfig Config;
-    public ResourceManager Resources;
-    public UnitRegistry Registry;
+    [SerializeField] private GameConfig _config;
+    [SerializeField] private ResourceManager _resources;
+    [SerializeField] private UnitRegistry _registry;
+    [SerializeField] private ModifierSystem _modifiers;
 
     void Start()
     {
@@ -16,16 +17,18 @@ public class ConsumptionSystem : MonoBehaviour
     {
         while (true)
         {
-            yield return new WaitForSeconds(Config.ConsumptionTickSeconds);
+            yield return new WaitForSeconds(_config.ConsumptionTickSeconds);
 
-            var warriors = Registry.GetAliveUnits(UnitType.Warrior);
+            var warriors = _registry.GetAliveUnits(UnitType.Warrior);
+            float consMult = _modifiers != null ? _modifiers.GetMultiplier(ModifierType.ConsumptionMultiplier) : 1f;
+
             foreach (var w in warriors)
             {
                 if (w.IsDead) 
                     continue;
-                int consumed = w.TickConsumption(Resources.Wheat);
+                int consumed = w.TickConsumption(_resources.Wheat);
                 if (consumed > 0)
-                    Resources.TrySpend(consumed);
+                    _resources.TrySpend(consumed);
             }
         }
     }

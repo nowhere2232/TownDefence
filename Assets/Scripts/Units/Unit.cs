@@ -53,12 +53,12 @@ public class Unit : Damageable
         }
     }
 
-    public int TickConsumption(int availableWheat)
+    public int TickConsumption(int availableWheat, float consumptionMultiplier = 1f)
     {
         if (!Config.ConsumesFood || IsDead)
             return 0;
 
-        int need = Mathf.CeilToInt(Config.FoodPerTick);
+        int need = Mathf.CeilToInt(Config.FoodPerTick * consumptionMultiplier);
         if (availableWheat >= need)
         {
             CurrentSatiety = Mathf.Min(Config.MaxSatiety, CurrentSatiety + Config.SatietyPerMeal);

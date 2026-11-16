@@ -3,9 +3,10 @@ using UnityEngine;
 
 public class ProductionSystem : MonoBehaviour
 {
-    public GameConfig Config;
-    public ResourceManager Resources;
-    public UnitRegistry Registry;
+    [SerializeField] private GameConfig _config;
+    [SerializeField] private ResourceManager _resources;
+    [SerializeField] private UnitRegistry _registry;
+    [SerializeField] private ModifierSystem _modifiers;
 
     void Start()
     {
@@ -16,11 +17,15 @@ public class ProductionSystem : MonoBehaviour
     {
         while (true)
         {
-            yield return new WaitForSeconds(Config.ProductionTickSeconds);
+            yield return new WaitForSeconds(_config.ProductionTickSeconds);
 
-            int peasants = Registry.GetAliveUnits(UnitType.Peasant).Count;
+            int peasants = _registry.GetAliveUnits(UnitType.Peasant).Count;
             if (peasants > 0)
-                Resources.AddWheat(peasants * Config.ProductionPerPeasantPerTick);
+            {
+                float mult = _modifiers != null ? _modifiers.GetMultiplier(ModifierType.ProductionMultiplier) : 1f;
+                int amount = Mathf.RoundToInt(peasants * _config.ProductionPerPeasantPerTick * mult);
+                _resources.AddWheat(amount);
+            }
         }
     }
 }

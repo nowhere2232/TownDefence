@@ -11,6 +11,7 @@ public class GameHUB : MonoBehaviour
     [SerializeField] private WaveSystem _waves;
     [SerializeField] private GameManager _gameManager;
 	[SerializeField] private RandomEventSystem _events;
+    [SerializeField] private ModifierSystem _modifiers;
 
     [Header("Texts")]
     [SerializeField] private TMP_Text _wheatText;
@@ -21,6 +22,7 @@ public class GameHUB : MonoBehaviour
     [SerializeField] private TMP_Text _waveTimerText;
     [SerializeField] private TMP_Text _nextWaveInfoText;
 	[SerializeField] private TMP_Text _eventText;
+    [SerializeField] private TMP_Text _activeModifiersText;
 
     [Header("Buttons")]
     [SerializeField] private Button _hireWarriorButton;
@@ -55,6 +57,8 @@ public class GameHUB : MonoBehaviour
 
     void Update()
     {
+        UpdateModifiersDisplay();
+
         if (_waves.NextWaveTime > 0f)
         {
             float remaining = _waves.NextWaveTime - Time.time;
@@ -82,6 +86,27 @@ public class GameHUB : MonoBehaviour
                     : $"Волна {preview.WaveNumber} | {preview.EnemyCount} врагов";
             }
         }
+    }
+
+    private void UpdateModifiersDisplay()
+    {
+        if (_activeModifiersText == null)
+            return;
+
+        if (_modifiers == null || _modifiers.ActiveModifiers.Count == 0)
+        {
+            _activeModifiersText.text = "";
+            return;
+        }
+
+        var sb = new System.Text.StringBuilder();
+        sb.AppendLine("Активно: ");
+        foreach (var m in _modifiers.ActiveModifiers)
+        {
+            float remaining = Mathf.Max(0f, m.EndTime - Time.time);
+            sb.AppendLine($"{m.Label}: {remaining:F1}с");
+        }
+        _activeModifiersText.text = sb.ToString();
     }
 
     private void HandleWheatChanged(int wheat)

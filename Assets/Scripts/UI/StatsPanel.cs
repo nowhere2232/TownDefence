@@ -7,10 +7,12 @@ public class StatsPanel : MonoBehaviour
 {
     [SerializeField] private GameConfig _config;
     [SerializeField] private EnemyConfig _enemyConfig;
+    [SerializeField] private RandomEventConfig[] _allEvents;
 
     [Header("Panel")]
     [SerializeField] private GameObject _panel;
-    [SerializeField] private TMP_Text _text;
+    [SerializeField] private TMP_Text _unitsText;
+    [SerializeField] private TMP_Text _eventsText;
     [SerializeField] private Button _openButton;
     [SerializeField] private Button _closeButton;
 
@@ -25,7 +27,7 @@ public class StatsPanel : MonoBehaviour
 
     private void Open()
     {
-        BuildText();
+        BuildTexts();
         _panel.SetActive(true);
         _wasPaused = Time.timeScale == 0f;
         Time.timeScale = 0f;
@@ -38,7 +40,7 @@ public class StatsPanel : MonoBehaviour
             Time.timeScale = 1f;
     }
 
-    private void BuildText()
+    private void BuildTexts()
     {
         var sb = new StringBuilder();
 
@@ -55,7 +57,28 @@ public class StatsPanel : MonoBehaviour
         sb.AppendLine($"Урон: {_enemyConfig.Damage}");
         sb.AppendLine($"Скорость атаки: {1f / _enemyConfig.AttackCooldown:F1}/сек");
 
-        _text.text = sb.ToString();
+        _unitsText.text = sb.ToString();
+
+        var ev = new StringBuilder();
+        ev.AppendLine("<b>СОБЫТИЯ</b>");
+
+        if (_allEvents == null || _allEvents.Length == 0)
+        {
+            ev.AppendLine("Нет данных о событиях");
+        }
+        else
+        {
+            foreach (var e in _allEvents)
+            {
+                if (e == null) 
+                    continue;
+                ev.AppendLine();
+                ev.AppendLine($"<b>{e.DisplayName}</b>");
+                ev.AppendLine(e.Description);
+            }
+        }
+
+        _eventsText.text = ev.ToString();
     }
 
     private void AppendUnitStats(StringBuilder sb, UnitConfig cfg)

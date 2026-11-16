@@ -18,15 +18,26 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9f099f28fbf88984cbb00b257be37762, type: 2}
   StartingWheat: 50
   ProductionTickSeconds: 2
-  ProductionPerPeasantPerTick: 5
+  ProductionPerPeasantPerTick: 4
   ConsumptionTickSeconds: 3
   MaxQueueLength: 10
-  TotalWaves: 20
+  TotalWaves: 50
   TimeBeforeFirstWave: 10
   TimeBetweenWaves: 5
   WaveSpawnDuration: 10
-  EnemiesPerWave: 0300000005000000080000000a0000000f0000001200000016000000190000001e000000280000002d00000032000000370000003c000000460000004b000000500000005a0000006400000078000000
+  BossWaveInterval: 10
+  BossCount: 1
+  BossHpMulti: 5
+  BossDamageMulti: 3
+  BossSpeedMulti: 1.2
+  BossScaleMulti: 1.8
+  BaseEnemyCount: 3
+  LinearGrowth: 2
+  QuadraticGrowth: 0.3
+  MaxEnemyCount: 500
   EnemySpawnpoint: {x: 8, y: 0, z: 0}
   PeasantSpawnPoint: {x: -5, y: -1.5, z: 0}
   WarriorSpawnPoint: {x: -5, y: 1.5, z: 0}
   SpawnJitterRadius: 0.5
+  EventIntervalSeconds: 30
+  EventChance: 0.5
